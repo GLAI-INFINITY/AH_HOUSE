@@ -1,0 +1,150 @@
+/* ANIME HOUSE - Design Tokens & CSS Variables */
+
+:root {
+  /* Color Palette - Derived from source image */
+  --color-yellow: #FFD700;           /* Vibrant yellow - primary accent */
+  --color-yellow-dark: #E6C200;      /* Darker yellow for shadows */
+  --color-yellow-glow: rgba(255, 215, 0, 0.4);
+
+  --color-turquoise: #00E5D8;        /* Vibrant turquoise - secondary accent */
+  --color-turquoise-dark: #00B8AD;   /* Darker turquoise */
+  --color-turquoise-glow: rgba(0, 229, 216, 0.4);
+
+  --color-crimson: #DC143C;          /* Crimson - tertiary accent */
+  --color-crimson-dark: #B80F2E;     /* Darker crimson */
+  --color-crimson-glow: rgba(220, 20, 60, 0.4);
+
+  --color-black: #0A0A0A;            /* Deep black - primary background */
+  --color-black-soft: #141414;       /* Softer black for cards/panels */
+  --color-black-elevated: #1C1C1C;   /* Elevated surfaces */
+
+  --color-white: #FFFFFF;            /* Pure white */
+  --color-flag-white: #FEFEFE;       /* Flag white (slightly warm) */
+  --color-text-primary: #FAFAFA;     /* Primary text */
+  --color-text-secondary: #B0B0B0;   /* Secondary text */
+  --color-text-muted: #707070;       /* Muted text */
+
+  /* Gradient Definitions */
+  --gradient-primary: linear-gradient(135deg, var(--color-yellow) 0%, var(--color-turquoise) 50%, var(--color-crimson) 100%);
+  --gradient-hero: linear-gradient(180deg, var(--color-black) 0%, var(--color-black-soft) 100%);
+  --gradient-radial: radial-gradient(ellipse at center, var(--color-black-soft) 0%, var(--color-black) 70%);
+  --gradient-text: linear-gradient(90deg, var(--color-yellow) 0%, var(--color-turquoise) 40%, var(--color-white) 60%, var(--color-crimson) 100%);
+  --gradient-accent: linear-gradient(90deg, transparent 0%, var(--color-yellow) 50%, transparent 100%);
+
+  /* Typography */
+  --font-display: 'Anton', 'Oswald', 'Bebas Neue', sans-serif;  /* Bold, artistic display */
+  --font-ui: 'Space Grotesk', 'Inter', system-ui, sans-serif;   /* UI text */
+
+  --font-size-fluid-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --font-size-fluid-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  --font-size-fluid-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  --font-size-fluid-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --font-size-fluid-xl: clamp(1.5rem, 1.25rem + 1.25vw, 2.5rem);
+  --font-size-fluid-2xl: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+  --font-size-fluid-3xl: clamp(3rem, 2rem + 5vw, 8rem);
+  --font-size-fluid-hero: clamp(8rem, 15vw, 28rem);  /* Hero typography */
+
+  /* Spacing Scale */
+  --space-4xs: 0.125rem;   /* 2px */
+  --space-3xs: 0.25rem;    /* 4px */
+  --space-2xs: 0.375rem;   /* 6px */
+  --space-xs: 0.5rem;      /* 8px */
+  --space-sm: 0.75rem;     /* 12px */
+  --space-md: 1.25rem;     /* 20px */
+  --space-lg: 2rem;        /* 32px */
+  --space-xl: 3rem;        /* 48px */
+  --space-2xl: 4rem;       /* 64px */
+  --space-3xl: 6rem;       /* 96px */
+  --space-4xl: 8rem;       /* 128px */
+  --space-5xl: 12rem;      /* 192px */
+
+  /* Parallax Depths (multipliers for scroll speed) */
+  --depth-environment: 0.15;
+  --depth-typography: 0.35;
+  --depth-character: 0.65;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+
+  /* Breakpoints */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1440px;
+  --bp-ultrawide: 1920px;
+
+  /* Z-index Scale */
+  --z-bg: 0;
+  --z-environment: 10;
+  --z-typography: 20;
+  --z-character: 30;
+  --z-ui: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-tooltip: 70;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-glow-yellow: 0 0 40px var(--color-yellow-glow);
+  --shadow-glow-turquoise: 0 0 40px var(--color-turquoise-glow);
+  --shadow-glow-crimson: 0 0 40px var(--color-crimson-glow);
+
+  /* Container */
+  --container-max: 1400px;
+  --container-padding: var(--space-lg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Already dark-first design - no changes needed */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --depth-environment: 0;
+    --depth-typography: 0;
+    --depth-character: 0;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-yellow: #FFFF00;
+    --color-turquoise: #00FFFF;
+    --color-crimson: #FF0000;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #CCCCCC;
+  }
+}
