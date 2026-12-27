@@ -4,14 +4,11 @@
  * Character data - placeholder names/roles, will use extracted images
  */
 const characterData = [
-  { name: 'KAITO', role: 'FOUNDER', accent: '#FFD700', glow: 'rgba(255, 215, 0, 0.4)' },
-  { name: 'YUKI', role: 'ARTIST', accent: '#00E5D8', glow: 'rgba(0, 229, 216, 0.4)' },
-  { name: 'REN', role: 'DEVELOPER', accent: '#DC143C', glow: 'rgba(220, 20, 60, 0.4)' },
-  { name: 'SORA', role: 'DESIGNER', accent: '#FF6B35', glow: 'rgba(255, 107, 53, 0.4)' },
-  { name: 'MIKA', role: 'STRATEGIST', accent: '#A855F7', glow: 'rgba(168, 85, 247, 0.4)' },
-  { name: 'HIRO', role: 'ENGINEER', accent: '#22D3EE', glow: 'rgba(34, 211, 238, 0.4)' },
-  { name: 'AOI', role: 'CREATOR', accent: '#F472B6', glow: 'rgba(244, 114, 182, 0.4)' },
-  { name: 'KENJI', role: 'VISIONARY', accent: '#4ADE80', glow: 'rgba(74, 222, 128, 0.4)' }
+  { name: 'CHARACTER 01', role: 'PINK HOODED JACKET', accent: '#F472B6', glow: 'rgba(244, 114, 182, 0.4)' },
+  { name: 'CHARACTER 02', role: 'SEATED IN MAGENTA', accent: '#00E5D8', glow: 'rgba(0, 229, 216, 0.4)' },
+  { name: 'CHARACTER 03', role: 'RED JACKET', accent: '#DC143C', glow: 'rgba(220, 20, 60, 0.4)' },
+  { name: 'CHARACTER 04', role: 'BLACK & GOLD', accent: '#FFD700', glow: 'rgba(255, 215, 0, 0.4)' },
+  { name: 'CHARACTER 05', role: 'BLUE & VIOLET', accent: '#A855F7', glow: 'rgba(168, 85, 247, 0.4)' }
 ];
 
 /**
@@ -38,9 +35,6 @@ class Showcase {
   }
 
   renderCards() {
-    // Check for extracted character images
-    const charactersDir = 'assets/characters/';
-
     characterData.forEach((data, index) => {
       const card = this.createCard(data, index);
       this.grid.appendChild(card);
@@ -59,25 +53,31 @@ class Showcase {
     card.style.setProperty('--card-accent', data.accent);
     card.style.setProperty('--card-glow', data.glow);
 
-    // Image path - try extracted first, fallback to placeholder
-    const imageNumber = (index % 8) + 1;
-    const imagePath = `assets/characters/char-${imageNumber.toString().padStart(2, '0')}.webp`;
+    // Use source crops from the original illustration, not placeholder cards.
+    const imagePath = `assets/characters/featured-${(index + 1).toString().padStart(2, '0')}.webp`;
 
-    card.innerHTML = `
-      <div class="character-card__image">
-        <img
-          src="${imagePath}"
-          alt="${data.name} - ${data.role}"
-          loading="lazy"
-          onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22%3E%3Crect fill=%22%231a1a1a%22 width=%22100%25%22 height=%22100%25%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22system-ui%22 font-size=%2214%22%3E${data.name}%3C/text%3E%3C/svg%3E'"
-        >
-      </div>
-      <div class="character-card__content">
-        <h3 class="character-card__name">${data.name}</h3>
-        <p class="character-card__role">${data.role}</p>
-      </div>
-      <span class="character-card__tag">${data.role}</span>
-    `;
+    const imageWrap = document.createElement('div');
+    imageWrap.className = 'character-card__image';
+    const image = document.createElement('img');
+    image.src = imagePath;
+    image.alt = `${data.name}: ${data.role}, from the original ANIME HOUSE illustration`;
+    image.loading = 'lazy';
+    imageWrap.appendChild(image);
+
+    const content = document.createElement('div');
+    content.className = 'character-card__content';
+    const name = document.createElement('h3');
+    name.className = 'character-card__name';
+    name.textContent = data.name;
+    const role = document.createElement('p');
+    role.className = 'character-card__role';
+    role.textContent = data.role;
+    content.append(name, role);
+
+    const tag = document.createElement('span');
+    tag.className = 'character-card__tag';
+    tag.textContent = data.role;
+    card.append(imageWrap, content, tag);
 
     return card;
   }

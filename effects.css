@@ -1,0 +1,46 @@
+/* Motion effects, loaded last */
+
+/* Executives spotlight (uses translate/scale so the scroll animation is not overwritten) */
+.cards{padding:34px 18px 30px}
+.cards li{position:relative;cursor:pointer;outline:none;transition:translate .45s,scale .45s,filter .45s,box-shadow .45s}
+.cards.spot li{filter:brightness(.42) saturate(.35);scale:.95}
+.cards.spot li.lit{filter:none;scale:1.07;translate:0 -14px;z-index:2;border-color:#ffd45e;
+  background:radial-gradient(90% 60% at 50% 25%,#ffe08a99,#ffffff10 70%),#ffffff14;box-shadow:0 0 0 1px #ffd45e,0 0 38px #ffc54daa}
+.cards li img{transition:scale .45s;transform-origin:bottom}
+.cards li.lit img{scale:1.04}
+.cards li.lit span{background:#c8281e;color:#fff}
+
+/* cards rise in, tilt and shine */
+.page .card,.block .card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#ffffff55,transparent 65%)}
+.card.shine::after{opacity:1}
+.card{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,translate .6s,opacity .6s,box-shadow .3s}
+.rise{opacity:0;translate:0 48px}
+.rise.in{opacity:1;translate:0 0}
+
+/* title reveal and brush stroke */
+.split .w{display:inline-block;white-space:nowrap}
+.split .l{display:inline-block;opacity:0;translate:0 .6em;transition:opacity .4s,translate .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*45ms)}
+.split.in .l{opacity:1;translate:0 0}
+.split::after,.page-head h1.split::after,.title.split::after{content:"";display:block;width:180px;height:14px;margin:8px auto 0;border:0;border-radius:0;rotate:0deg;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 2 90 1 178 4L160 7 174 9C110 7 60 9 8 13Z' fill='%23e0322a'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);transition:clip-path .6s .5s}
+.title.split::after{margin-left:0}
+.split.in::after{clip-path:inset(0 0 0 0)}
+
+@media(prefers-reduced-motion:reduce){.cards li,.cards li img,.card{transition:none}.card{transform:none}}
+
+/* falling sakura petals */
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+.petals i{position:absolute;top:-30px;width:12px;height:18px;background:linear-gradient(135deg,#ffe3e8,#e0708c);border-radius:100% 0 100% 0;opacity:.8;animation:fall linear infinite;transition:translate .4s}
+.petals i:nth-child(3n){width:9px;height:13px}
+@keyframes fall{to{transform:translate3d(var(--drift),calc(100vh + 60px),0) rotate(650deg)}}
+
+/* torii-red page transition */
+.sweep{position:fixed;inset:0;background:linear-gradient(135deg,#f2b8c4,#e0708c);z-index:100;pointer-events:none;transform:scaleX(0);transform-origin:left}
+.sweep.out{transform:scaleX(1);transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+.sweep.in{animation:sweep-in .45s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes sweep-in{from{transform:scaleX(1);transform-origin:right}to{transform:scaleX(0);transform-origin:right}}
+
+@media(prefers-reduced-motion:reduce){.petals,.sweep{display:none}}

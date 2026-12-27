@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "test-page.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "scripts": {},
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "playwright": "^1.66.1"
   }
 }

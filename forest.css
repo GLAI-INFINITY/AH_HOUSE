@@ -1,0 +1,17 @@
+/* Forest background. Loaded after street.css. */
+html{background:#2a1c0a}
+.forest{position:fixed;inset:0;width:100%;height:100%;height:100lvh;object-fit:cover;z-index:-2;pointer-events:none}
+body::before{background:linear-gradient(#1a100555,#1a10052e 40%,#1a100588);z-index:-1}
+.title,.block .title,.page-head h1,.page-head p,.wrap>h2{color:#fff8e4;text-shadow:0 3px 14px #000,0 0 4px #000}
+.wrap>h2{border-color:#ffe600}
+.page-head{background:none}
+.page-head::before{-webkit-text-stroke:2px #fff8e433}
+.site-foot{background:#141116ee}
+
+/* Version B only: forest behind the hero too, brick wall stays in front */
+.bg-full .hero .brick{background:linear-gradient(#0000 60%,#1a100566)}
+.bg-full .hero h1::before{display:none}
+.bg-full .hero .anime-text{color:#fff8e4;text-shadow:0 6px 24px #000c}
+.bg-full .hero .house-text{color:transparent;-webkit-text-stroke:.03em #ffe600;filter:drop-shadow(0 4px 10px #000c)}
+.bg-full .hero h1::after{color:#fff8e4;text-shadow:0 2px 10px #000}
+.bg-full .hero-copy h2,.bg-full .hero-copy p{color:#fff8e4;text-shadow:0 2px 10px #000,0 0 4px #000}

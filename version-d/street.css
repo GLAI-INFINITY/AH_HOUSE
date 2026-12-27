@@ -1,0 +1,55 @@
+/* Street paint + Japanese poster. Loaded last. */
+:root{--wall:#f7d958;--paper:#fff8e4;--ink:#141116}
+html{background:var(--wall)}
+body{color:var(--ink);background:transparent}
+body::before{background:url(assets/splatter.svg) center/cover,url(assets/waves.svg) 0 0/80px 40px,var(--wall);z-index:-2}
+
+/* menu bar */
+.nav,.logo{color:var(--ink)}
+.logo b{color:#c4102f}
+.nav{background:var(--paper);border-bottom:3px solid var(--ink)}
+nav a:hover,nav a[aria-current]{color:#c4102f}
+.menu,.actions .login{color:var(--ink);border-color:var(--ink)}
+@media(min-width:901px){.nav{background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}}
+@media(max-width:900px){nav{background:var(--paper);border-bottom:3px solid var(--ink)}}
+
+/* hero */
+.hero .brick{filter:none;background:url(assets/splatter.svg) center/cover,url(assets/waves.svg) 0 0/80px 40px,var(--wall)}
+.hero .anime-text{color:var(--ink);text-shadow:.03em .03em 0 #fff8e4}
+.hero .house-text{color:#fff8e4;-webkit-text-stroke:.035em var(--ink);paint-order:stroke fill}
+.hero h1::after{color:var(--ink)}
+.hero-copy h2,.hero-copy p{color:var(--ink);text-shadow:0 0 8px #fff8e4,0 0 3px #fff8e4}
+.hero .btn{color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.hero .btn.solid{background:#c4102f;color:#fff}
+@media(max-aspect-ratio:1/1){.hero-copy h2,.hero-copy p{color:#fff8e4;text-shadow:0 2px 8px #000}}
+.marquee{background:var(--ink);color:#fff8e4;border-block:4px solid #c4102f;rotate:-1deg;scale:1.02}
+
+/* headings */
+.title,.block .title,.page-head h1{color:var(--ink);text-shadow:.05em .05em 0 #fff8e4}
+.page-head p,.lead{color:var(--ink);font-weight:500}
+.page-head::before{-webkit-text-stroke:2px #14111622}
+.page-head{background:url(assets/torii.svg) center bottom/auto 88% no-repeat}
+.page-head h1,.page-head p{text-shadow:0 0 10px var(--wall),0 0 4px var(--wall)}
+.page-head h1::after{width:170px;height:12px;border-radius:60% 8% 70% 10%;rotate:-2deg}
+.eyebrow{background:var(--ink);color:#ffe600;border:0;border-radius:3px;rotate:-2deg}
+.wrap>h2{color:var(--ink);border-bottom:5px solid var(--ink)}
+.lead{background:var(--paper);border:3px solid var(--ink);padding:24px;box-shadow:6px 6px 0 var(--ink)}
+
+/* poster cards */
+.card,.cards li{color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{border-top:10px solid #c4102f}
+.card:nth-child(3n+2){border-top-color:#0b8f72}
+.card:nth-child(3n){border-top-color:#d62d72}
+.card:hover,.cards li:hover{box-shadow:9px 9px 0 var(--ink)}
+.card small{color:#006b58;font-weight:700}
+.card>a:not(.btn){color:#c4102f}
+.gold{color:#7a5300}.blue{color:#1555b5}.purple{color:#6334b5}.green{color:#146c2e}
+.cards{padding:12px 10px 16px 2px}
+.empty{background:var(--paper);border:3px dashed var(--ink);padding:28px;font-weight:600}
+
+/* closing section and footer */
+.cta-panel{border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);color:#fff8e4}
+.cta-panel h2{color:#fff8e4}
+.site-foot{background:var(--ink);color:#fff8e4;padding-top:56px;border-top:8px solid #c4102f}
+.foot-cols{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+main{overflow-x:clip}

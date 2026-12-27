@@ -1,0 +1,23 @@
+/* Japanese poster lettering and background. Load AFTER styles.css. */
+@font-face{font-family:Dela;src:url(assets/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DelaKana;src:url(assets/dela-kana.woff2) format("woff2");font-display:swap}
+
+.hero{--paper:#f6f3ea;--yellow:#ffe600;--crimson:#e0163c}
+.hero h1{font:400 min(18.5vw,34vh)/1.02 Dela,Impact,sans-serif;padding-bottom:5vh}
+.hero h1 span{position:relative;text-shadow:none}
+.hero .anime-text{color:var(--paper)}
+.hero .house-text{color:transparent;-webkit-text-stroke:.028em var(--yellow)}
+/* red sun */
+.hero h1::before{content:"";position:absolute;left:50%;top:48%;width:82vh;height:82vh;translate:-50% -50%;border-radius:50%;background:var(--crimson);z-index:-1}
+/* vertical katakana: "Anime House" */
+.hero h1::after{content:"アニメハウス";position:absolute;right:2vw;top:12vh;writing-mode:vertical-rl;font:400 5.4vh/1 DelaKana,sans-serif;color:var(--yellow)}
+/* darker, muted wall so the sun and coat stand out */
+.hero .brick{filter:grayscale(.85) brightness(.45)}
+.hero .glow{display:none}
+
+@media(max-aspect-ratio:1/1){
+  .hero h1{font-size:19.5vw;justify-content:flex-start;padding:max(128px,19svh) 0 0}
+  .hero h1::before{width:92vw;height:92vw;top:36svh}
+  .hero .character{width:94%}
+  .hero h1::after{right:0;left:0;top:max(62px,8svh);writing-mode:horizontal-tb;text-align:center;font-size:6vw;letter-spacing:.3em}
+}
